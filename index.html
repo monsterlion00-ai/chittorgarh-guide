@@ -838,8 +838,57 @@ document.querySelectorAll('.star').forEach(s => {
   }
 });
 function submitBooking() {
-  document.getElementById('successMsg').style.display = 'block';
-  setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 5000);
+    const firstName = document.getElementById("fn").value.trim();
+    const lastName = document.getElementById("ln").value.trim();
+    const email = document.getElementById("em").value.trim();
+    const phone = document.getElementById("ph").value.trim();
+    const guide = document.getElementById("gc").value;
+    const tourDate = document.getElementById("td").value;
+    const groupSize = document.getElementById("gs").value;
+    const tourType = document.getElementById("tt").value;
+    const specialRequests = document.getElementById("sr").value.trim();
+
+    // Required fields check
+    if (!firstName || !phone || !guide || !tourDate) {
+        alert(
+            "Please fill in your First Name, Phone / WhatsApp, Preferred Guide and Tour Date."
+        );
+        return;
+    }
+
+    // Booking message
+    const message =
+`🏰 NEW BOOKING REQUEST
+━━━━━━━━━━━━━━━━━━━━
+👤 Name: ${firstName} ${lastName}
+📧 Email: ${email || "Not provided"}
+📱 Phone / WhatsApp: ${phone}
+👤 Guide: ${guide}
+📅 Tour Date: ${tourDate}
+👥 Group Size: ${groupSize}
+🎟️ Tour Type: ${tourType}
+📝 Special Requests: ${specialRequests || "None"}
+━━━━━━━━━━━━━━━━━━━━
+Sent from Chittorgarh Guide website.`;
+
+    // Your WhatsApp number
+    // IMPORTANT: country code + number, without + or spaces
+    const whatsappNumber = "919784229567";
+
+    // Send TEXT ONLY to WhatsApp
+    const whatsappURL =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank");
+
+    // Show confirmation on website
+    const successMsg = document.getElementById("successMsg");
+
+    if (successMsg) {
+        successMsg.innerHTML =
+            "✅ Booking details prepared! WhatsApp will open to send the booking request.";
+        successMsg.style.display = "block";
+    }
 }
 </script>
 </body>
