@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/png" href="images/chittoryatra-logo.png.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -48,6 +49,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overf
   font-family:'Playfair Display',serif;
   font-size:1.2rem;font-weight:700;letter-spacing:.5px;
   color:#fff;text-decoration:none;transition:color .3s;
+}
+.logo img{
+    width:180px;
+    height:auto;
+    display:block;
+    object-fit:contain;
 }
 #nav.solid .logo{color:var(--primary);}
 .nav-ul{display:flex;gap:28px;list-style:none;}
@@ -498,13 +505,13 @@ footer a{color:var(--primary-light);text-decoration:none;}
 
 <!-- NAV -->
 <nav id="nav">
-  <a class="logo" href="#">🏰 ChittorgarhGuide</a>
+  <a class="logo" href="#">
+    <img src="images/chittoryatra-logo.png.png" alt="Chittoryatra"></a> 
   <ul class="nav-ul">
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#guides">Guides</a></li>
     <li><a href="#ratings">Reviews</a></li>
-    <li><a href="#contact" class="nav-cta">Book Now</a></li>
-  </ul>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li></ul>
   <button class="burger" onclick="toggleMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
